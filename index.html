@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortar: the house brand</title>
+<meta name="description" content="Mortar is the parent brand: Tank, Pilot, AutoEnpurrtainment, Coach, Publishing, and Stagehand, one house system, bound together like mortar binds brick.">
+<style>
+  :root{--bg:#0a0a0a;--panel:#141414;--panel2:#1b1b1b;--line:#2b2b2b;--text:#f2f2f2;--muted:#a8a8a8;--teal:#2dd4bf;--ok:#7bc47f;--warn:#e0b34c;--radius:14px}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--teal)}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px 64px}
+  header{padding:52px 0 8px;text-align:center}
+  header img{width:150px;height:auto;border-radius:18px}
+  .kicker{color:var(--teal);letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:700;margin-top:14px}
+  h1{font-size:2.8rem;margin:.2em 0 .15em;line-height:1.1}
+  .lede{color:var(--muted);max-width:64ch;font-size:1.08rem;margin:0 auto}
+  .concept{max-width:64ch;margin:14px auto 0}
+  .rule{height:4px;background:var(--teal);border-radius:2px;margin:26px 0 6px}
+  h2{font-size:1.5rem;margin:0 0 6px}
+  h2 .small{display:block;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:4px}
+  section{padding:38px 0 6px}
+  section p{color:var(--muted);max-width:70ch}
+  .glance{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:18px}
+  .tile{display:block;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:var(--radius);padding:16px 14px;text-decoration:none;color:var(--text)}
+  .tile:hover{border-color:var(--teal)}
+  .tile b{display:block;font-size:1rem;margin-bottom:2px}
+  .tile span{color:var(--muted);font-size:.85rem}
+  .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-top:16px}
+  .pcard{display:block;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-decoration:none;color:var(--text)}
+  .pcard:hover{border-color:var(--teal)}
+  .pcard h3{margin:0 0 4px;font-size:1.2rem}
+  .pcard .url{color:var(--teal);font-size:.85rem}
+  .pcard p{margin:8px 0 0;color:var(--muted);font-size:.94rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .card h3{margin:0 0 6px;font-size:1.05rem}
+  .card p{margin:0;color:var(--muted);font-size:.94rem}
+  .mock{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:16px}
+  .mock .bar{background:var(--panel2);padding:10px 16px;font-weight:700;font-size:.9rem;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center}
+  .mock .bar .tag{color:var(--muted);font-weight:400;font-size:.8rem}
+  .row{display:flex;gap:10px;align-items:baseline;padding:9px 16px;border-top:1px solid #222}
+  .row .t{flex:1}
+  .row .t small{display:block;color:var(--muted)}
+  .chip{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px;white-space:nowrap}
+  .chip.done{background:#17301b;color:var(--ok)} .chip.prog{background:#2e2410;color:var(--warn)}
+  .chip.plan{background:#262626;color:var(--muted)} .chip.cat{background:#123330;color:var(--teal)}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+  .flow .step{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.9rem}
+  .flow .arr{color:var(--teal)}
+  .note{border-left:3px solid var(--teal);padding:2px 0 2px 14px;color:var(--muted);margin-top:16px;max-width:70ch}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .ex{font-size:.72rem;color:var(--muted);border:1px dashed #3a3a3a;border-radius:6px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+  .stage h2{font-size:clamp(38px,7vw,65px);line-height:1.05;letter-spacing:-.01em;margin:0 0 10px}
+  .stage .hook{color:var(--text);font-size:1.35rem;font-weight:600;line-height:1.3;margin:0 0 18px;max-width:34ch}
+  .stage details{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:0 18px;max-width:760px}
+  .stage summary{cursor:pointer;padding:15px 0;font-weight:700;color:var(--teal)}
+  .stage summary:hover{text-decoration:underline}
+  .stage .specs{margin:0 0 6px;padding-left:20px;color:var(--muted)}
+  .stage .specs li{margin:7px 0}
+  .stage .specs b{color:var(--text)}
+  .stage details details{background:var(--panel2);margin:14px 0 18px}
+  .stage details details p{font-size:.95rem}
+  .stage details details p:last-child{margin-bottom:18px}
+
+  /* Fade and scroll, from AutoEnpurrtainment (Pierce, Dec 11 2026).
+     Edge fades wait for the scroll so the title never sits under one;
+     reveal is script-added, so no-JS and print keep the whole page. */
+  html{scroll-behavior:smooth}
+  section[id]{scroll-margin-top:21vh}
+  body::before, body::after{content:""; position:fixed; left:0; right:0; height:20vh; z-index:50; pointer-events:none; opacity:0; transition:opacity .45s ease}
+  body::before{top:0; background:linear-gradient(to bottom, var(--bg) 0%, transparent 100%)}
+  body::after{bottom:0; background:linear-gradient(to top, var(--bg) 0%, transparent 100%)}
+  html.fx-scrolled body::before{opacity:1}
+  html.fx-on body::after{opacity:1}
+  html.fx-end body::after{opacity:0}
+  @keyframes fxFadeUp{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+  @keyframes fxLogoIn{from{opacity:0}to{opacity:1}}
+  header > *{animation:fxFadeUp 1.1s ease-out both}
+  header > img{animation:fxLogoIn 1.6s ease-out both}
+  header > *:nth-child(2){animation-delay:.2s}
+  header > *:nth-child(3){animation-delay:.35s}
+  header > *:nth-child(4){animation-delay:.6s}
+  header > *:nth-child(5){animation-delay:.8s}
+  header > *:nth-child(6){animation-delay:.9s}
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1; transform:none}
+  .tile{transition:border-color .25s, transform .25s, box-shadow .25s}
+  .tile:hover{transform:translateY(-3px); box-shadow:0 12px 32px rgba(0,0,0,.45)}
+  #fxTop{position:fixed; right:1.1rem; bottom:1.2rem; z-index:60; padding:.6rem 1rem; border:1px solid var(--line); border-radius:999px; background:rgba(10,10,10,.88); color:var(--teal); font:600 .8rem/1 "Segoe UI", system-ui, sans-serif; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; opacity:0; transform:translateY(10px); pointer-events:none; transition:opacity .45s ease, transform .45s ease}
+  #fxTop.show{opacity:1; transform:none; pointer-events:auto}
+  #fxTop:hover{border-color:var(--teal)}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    header > *{animation:none}
+    .reveal{opacity:1; transform:none; transition:none}
+    .tile{transition:none} .tile:hover{transform:none}
+    body::before, body::after, #fxTop{transition:none}
+  }
+  @media print{
+    body::before, body::after, #fxTop{display:none}
+    .reveal{opacity:1 !important; transform:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="data:image/webp;base64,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" alt="Mortar: black spearman with a brick-and-mortar kite shield">
+  <div class="kicker">The House Brand</div>
+  <h1>Mortar</h1>
+  <p class="lede">Mortar pulls all your bots into one place, even ones you didn't know you had, and puts them to work with Home Assistant. One brand, built in one house first, for a home, its stream and its ledger. The test starts in public on January 1, 2027: Kevin and Ekko are the show, and we will see how hands-off it can get. Are you ready to fire yourself?</p>
+  <p class="concept">Let robots talk to robots. Consolidate, Remove Redundancies.</p>
+  <div class="rule"></div>
+</header>
+
+<section id="glance">
+  <h2><span class="small">Start here</span>At a glance</h2>
+  <div class="glance">
+    <a class="tile" href="#frontman"><b>The Front Man</b><span>The audition, in public</span></a>
+    <a class="tile" href="#thesis"><b>The Thesis</b><span>One translator for every bot</span></a>
+    <a class="tile" href="#products"><b>The Products</b><span>Six doors, one house</span></a>
+    <a class="tile" href="#ventures"><b>The Ventures</b><span>What Mortar is building</span></a>
+    <a class="tile" href="#checkin"><b>Check-In</b><span>Where new things land</span></a>
+    <a class="tile" href="#access"><b>Password Access</b><span>Automation stops at the password</span></a>
+    <a class="tile" href="#shield"><b>The Shield</b><span>The rule every product obeys</span></a>
+    <a class="tile" href="#nonprofit"><b>Nonprofit By Design</b><span>Open research, public failures</span></a>
+  </div>
+</section>
+
+<section id="frontman" class="stage">
+  <h2><span class="small">The human behind it</span>The Front Man</h2>
+  <p class="hook">AI needs a translator. Pierce is auditioning for the job.</p>
+  <details>
+    <summary>The specs: who he is, where it stands</summary>
+    <ul class="specs">
+      <li><b>The audition:</b> Pierce is not applying for data scientist roles anymore. He is auditioning as a front man for the AI science field: the person who builds the thing, then stands in front of it and explains it in plain language. Auditioning is the honest word. Nobody has handed him the role.</li>
+      <li><b>Earned:</b> B.S. in Applied Technology with a Data Science minor, UMGC, May 2026.</li>
+      <li><b>In progress:</b> a master's in Applied Artificial Intelligence at UMGC, coursework starting January 6, 2027. Pursuing, not earned yet.</li>
+      <li><b>Backgrounds:</b> theater arts, applied communications technology, linguistics study, computer science study, applied technology study, data analytics study, and Twitch streaming. Study means study; the degree list above is the whole degree list.</li>
+      <li><b>The lab:</b> Mortar and Tank, running in one house with one room camera so far, results and failures published.</li>
+      <li><b>The stage:</b> Twitch, where Kevin and Ekko are the show and the public test starts January 1, 2027.</li>
+      <li><b>The terms:</b> available for hire, on his own time. The nonprofit direction and the taxpayer note are in Chapter 6, unchanged.</li>
+    </ul>
+    <details>
+      <summary>The deep reasoning: why a front man, why this one</summary>
+      <p>The model for the role is Neil deGrasse Tyson: the front running face of space and quantum mechanics for most of the public, StarTalk included. That is a model, not an equivalence. He has the doctorate and the decades. Pierce has an audition, a house that runs the experiment, and a camera.</p>
+      <p>Why not data scientist? A data scientist produces analysis inside one organization, for people who already speak the language. The gap Pierce keeps running into is somewhere else: between systems that work and the people who have to live with them. AI is arriving in houses faster than anyone is explaining it honestly, limits included. Somebody has to do the translation in public, with the instrument running behind him, not a slide deck.</p>
+      <p>The backgrounds stack into that one job. Theater arts is holding a room and knowing when an explanation has lost it. Linguistics is why wording changes what a person hears and what a machine does. Applied communications technology, computer science, applied technology, and data analytics are the check on the performance: he is not translating from a press release, he builds and runs the thing he is describing. Twitch is where the reps happen, live, where a claim that outruns the system gets caught in chat.</p>
+      <p>Credibility has to have merit, so the school path is part of the audition. The plan is a master's project thesis built on this work, and the hope is that it carries into a doctorate later. Planned and hoped are the honest words: the master's starts in January 2027, and no doctorate exists or is claimed.</p>
+      <p>And the lab stays public on purpose. One house, one camera, failures published next to the wins. If the front man's claims ever get bigger than the instrument, anyone watching can see it happen. That is the whole pitch: watch the audition, check the work.</p>
+    </details>
+  </details>
+</section>
+
+<section id="thesis" class="stage">
+  <h2><span class="small">The claim being tested</span>The Thesis</h2>
+  <p class="hook">One translator bot for every bot you already own.</p>
+  <details>
+    <summary>The specs: the claim, today versus planned</summary>
+    <ul class="specs">
+      <li><b>The claim, in Pierce's words, December 11, 2026:</b> “the "right" way to use AI in everyday life, consolidate, remove redundancies, 1 bot translator for all your bot needs” (Pierce). The short version already sits at the top of this page. This section is where the claim gets defined tightly enough to test.</li>
+      <li><b>Consolidate, today:</b> one house, one record. Tank keeps the event log, the decisions, and the rules; the Pilot works the house day to day; Home Assistant, one room camera, and a Discord bridge report into the same system instead of keeping separate stories. Tank runs interim on a laptop while its dedicated box is on the way.</li>
+      <li><b>Remove redundancies, today:</b> new things land in Check-In once and get checked against what already exists before they are filed. Settled decisions stay on record with their reasoning, so the same question does not get argued twice. One morning report replaces a scatter of separate check-ins.</li>
+      <li><b>One translator, today:</b> partial, and labeled that way. The Pilot is the one conversational front door for the parts that are wired in, but Pierce still opens vendor apps directly, still types every password himself, and still catches things the system misses. Kevin and Ekko, for the record, answer to no bot at all.</li>
+      <li><b>Planned:</b> more of the house behind that same front door, Tank on its dedicated hardware, and measured comparisons against the app per bot way of living. Planned means planned. None of it is claimed as running.</li>
+      <li><b>Status, honestly:</b> the thesis is planned, not written and not approved. Pierce is pursuing a master's in Applied Artificial Intelligence at UMGC, with coursework starting January 6, 2027; a doctorate after it is hoped for, not claimed. Mortar is nonprofit by design only, with entity and tax status not formed, and nothing here is for sale.</li>
+    </ul>
+    <details>
+      <summary>The deep reasoning: why one translator, and how it can fail</summary>
+      <p>The default future is an app per bot: every device with its own account, its own notifications, its own idea of what the house is doing, and the human as the unpaid integration layer between them. Each bot is locally smart and globally blind. The camera does not know the calendar. The calendar does not know the ledger. The person carries all of it in their head, which is the one part of the system nobody was trying to automate.</p>
+      <p>One translator changes where the work sits. The bots keep doing their narrow jobs, but they report to one record and take direction through one conversation, in the person's words instead of each vendor's menu language. Context stops being re-explained at every door. Conflicting automations become visible in one log instead of mysterious in five apps. And accountability gets an address: when something goes wrong, there is one record to interrogate, not a lineup of vendors pointing at each other.</p>
+      <p>The risks are real, and the thesis has to carry them, not wave at them. One translator is one point of failure and one very attractive target. A bad translation can act on the whole house at once. Convenience can quietly become dependence. That is why the design pairs consolidation with the Shield: approval gates on spending and publishing, readable logs, master controls that stay in the owner's hands, and a hard stop at every password. If the translator cannot be governed, it does not deserve the job.</p>
+      <p>So the test has to be fail-able, with the failure conditions written down before the results come in. The comparison is this house against its own app per bot baseline, on measures anyone can check: time and steps to finish ordinary tasks, duplicate notices, missed or double-filed items, errors the system makes versus errors it catches, how often the human has to step in, and how fast the house recovers when a piece breaks. If one translator does not beat the scatter on those numbers, or wins on speed while losing on errors and control, the thesis fails in public, next to the wins. One house is also one house: a result here is a first instrument reading, not a law of nature.</p>
+      <p>The vehicle is school, stated plainly. The plan is a master's project thesis built on this work at UMGC, coursework starting January 6, 2027, with the hope that it carries into a doctorate later. The thesis is not written, not approved, and no committee has blessed any of this. What exists today is the claim above, one house running the early version, and a standing offer to watch it be tested.</p>
+    </details>
+  </details>
+</section>
+
+<section id="products">
+  <h2><span class="small">Chapter 1</span>The Products</h2>
+  <div class="products">
+    <a class="pcard" href="https://tankbymortar.com"><h3>Tank</h3><span class="url">tankbymortar.com</span><p>The base, running in one house today: memory, build tracker, decisions, and the Shield. More houses later, if the first one earns it.</p></a>
+    <a class="pcard" href="https://pilot.mortarpg.com"><h3>Pilot</h3><span class="url">pilot.mortarpg.com</span><p>The assistant that lives in one house, with one room camera so far, wearing its Streamer, Coach, and Publisher outfits.</p></a>
+    <a class="pcard" href="https://autoenpurrtainment.com"><h3>AutoEnpurrtainment</h3><span class="url">autoenpurrtainment.com</span><p>The streamer house front: the cats are the show, the game is wallpaper. The stream starts January 1, 2027.</p></a>
+    <a class="pcard" href="https://coach.mortarpg.com"><h3>Coach</h3><span class="url">coach.mortarpg.com</span><p>Money, body, and path in one corner: the budget and its purchase filter, the training and food logs, the degree and résumé ledgers.</p></a>
+    <a class="pcard" href="https://publishing.mortarpg.com"><h3>Publishing</h3><span class="url">publishing.mortarpg.com</span><p>The creative desk: writing with a red pen, the avatar design registry, the mini bench and showcase, and a growing research library.</p></a>
+    <a class="pcard" href="https://stagehand.mortarpg.com"><h3>Stagehand</h3><span class="url">stagehand.mortarpg.com</span><p>The hands behind the show, being built for January 1: scenes, soundboard, one cat camera to start, audio in percent.</p></a>
+  </div>
+</section>
+
+<section id="ventures">
+  <h2><span class="small">Chapter 2</span>The Ventures</h2>
+  <p>The portfolio Mortar is growing into, one wing at a time. Each venture is a working file, not a pitch: sections, open questions, and next steps, kept current.</p>
+  <div class="grid">
+    <div class="card"><h3>Cat Café Streamer House</h3><p>Later, maybe: a house that would be both a streamer studio and a cat café front, with rescue cats rotating through the café and the stream. A plan on paper today.</p></div>
+    <div class="card"><h3>Rentals</h3><p>The decorator ladder, one rung in: move up, hand the finished house to a decorator's plan, rent it out, repeat: the acquisition engine toward a small portfolio. Hands-off is the aim, not the claim yet.</p></div>
+    <div class="card"><h3>Round Bois</h3><p>The plush-and-avatar line on the drawing board: the Pilot roster as physical companions, designed in Publishing's registry. Not a store yet.</p></div>
+    <div class="card"><h3>App Concepts</h3><p>Ideas at concept stage, held until one earns a build. First in the drawer: a pacing app that learns a person's limits and nudges before a flare-up.</p></div>
+    <div class="card"><h3>Private Game Servers</h3><p>Later: one dedicated box hosting private servers for favorite games. Tank's own dedicated hardware comes first.</p></div>
+    <div class="card"><h3>The open slot</h3><p>The map always keeps one blank branch. When a new venture earns its place, it takes the slot, and the map grows another.</p></div>
+  </div>
+</section>
+
+<section id="checkin">
+  <h2><span class="small">Chapter 3</span>Check-In<span class="ex">Example data</span></h2>
+  <p>Every new thing (a photo, a bill, an idea, a question) lands in Check-In first. Three routing rules sort it: is it important, does it already exist somewhere, and if it overflows, it goes to the perusal folder. The point is simple: file it once, and be able to find it again.</p>
+  <div class="mock">
+    <div class="bar">Intake queue <span class="tag">newest first</span></div>
+    <div>
+      <div class="row"><div class="t"><b>Example: a statement PDF</b><small>Kind: document · importance undecided · redundancy unchecked</small></div><span class="chip prog">Queued</span></div>
+      <div class="row"><div class="t"><b>Example: a fledgling idea</b><small>Kind: topic · mentioned once, so it waits in the drawer</small></div><span class="chip plan">Watching</span></div>
+      <div class="row"><div class="t"><b>Example: a duplicate receipt</b><small>Kind: document · already on file in the ledger</small></div><span class="chip done">Routed</span></div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>The drawer</h3><p>Topics earn attention in touches: mentioned once, they sit in Check-In; mentioned again, they get their own room; with traction, they graduate into a full workspace; gone quiet, they retire.</p></div>
+    <div class="card"><h3>Goals Board &amp; Logbook</h3><p>Ranked goals on one board, and a logbook that answers "where does that live?" for every bill, photo, document, and asset: the lookup that starts every search.</p></div>
+    <div class="card"><h3>Photo pipeline</h3><p>The pipeline being built: phone photos flow in, get classified, and get backed up, with highlights kept full quality and the cats' best angles kept as reference, not treated as duplicates.</p></div>
+    <div class="card"><h3>Morning Report</h3><p>The day starts with one report: calendar and weather, flagged purchases, new bills, meal review, and the daily quiz, each section filed, each with its own room.</p></div>
+  </div>
+</section>
+
+<section id="access">
+  <h2><span class="small">Chapter 4</span>Password Access<span class="ex">Example data</span></h2>
+  <p>The design: access runs choreographed so the machine does everything except the one thing it must never do. Each service would have a key, the automated steps that lead to the door, and then a hard stop. The hard stop is the rule today, too.</p>
+  <div class="flow">
+    <span class="step">Wake the connection</span><span class="arr">→</span>
+    <span class="step">Open the target</span><span class="arr">→</span>
+    <span class="step">Fill the username</span><span class="arr">→</span>
+    <span class="step"><b>Stop: the human types the password</b></span>
+  </div>
+  <div class="mock">
+    <div class="bar">Service keys <span class="tag">routing info only: never a password</span></div>
+    <div>
+      <div class="row"><div class="t"><b>Example: the home PC's file share</b><small>Unlocks a shared folder · 4 automated steps before the prompt</small></div><span class="chip cat">Key</span></div>
+      <div class="row"><div class="t"><b>Example: the streaming app's remote control</b><small>Unlocks scenes, sources, and audio · the token is entered on the machine, never stored</small></div><span class="chip cat">Key</span></div>
+    </div>
+  </div>
+  <p class="note">Requests would expire: an access run still waiting for its password after an hour would close itself. The no-passwords rule has no exceptions, and it is the same rule that keeps credentials out of Mortar's backups.</p>
+</section>
+
+<section id="shield">
+  <h2><span class="small">Chapter 5</span>The Shield</h2>
+  <p>The rules being built into every Mortar product: consent that can be revoked, approval gates on spending and publishing, and logs you can actually read. Not every action can be undone, so the risky ones stop for a yes first. Master controls (flush, reset, power) stay in the owner's hands.</p>
+</section>
+
+<section id="nonprofit">
+  <h2><span class="small">Chapter 6</span>Nonprofit By Design</h2>
+  <p style="color:var(--text);font-size:1.15rem;font-weight:600;margin:6px 0">Public research, public failures, built for people, not shareholders.</p>
+  <p>Mortar is headed nonprofit. Entity and tax status are not decided or formed yet, and no tax status is claimed. The lab work stays open: results published, failures included. Pierce's own income is taxpayer money, so in his words, he works for the people. Rentals stay separate, personal and commercial. They are not part of the nonprofit direction, and this page does not dress them up as one.</p>
+  <p class="note">Pierce is available for hire, but he works on his own time.</p>
+</section>
+
+<footer>
+  <span><b>Mortar</b>: the house brand.</span>
+</footer>
+</div>
+<script>
+  // Fade and scroll, from AutoEnpurrtainment: chapters fade in as they arrive
+  // and back out as they leave, both directions. Reveal is added here, not in
+  // the markup, so the page is whole without script.
+  (function(){
+    var d = document, h = d.documentElement;
+    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    h.classList.add('fx-on');
+    if(!reduced && 'IntersectionObserver' in window){
+      var els = d.querySelectorAll('section, footer');
+      els.forEach(function(el){ el.classList.add('reveal'); });
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ e.target.classList.toggle('in', e.isIntersecting); });
+      }, {threshold:.08, rootMargin:'0px 0px -6% 0px'});
+      els.forEach(function(el){ io.observe(el); });
+    }
+    var btn = d.createElement('button');
+    btn.id = 'fxTop'; btn.type = 'button';
+    btn.textContent = '\u2191 At a Glance';
+    btn.setAttribute('aria-label', 'Back to the at a glance contents');
+    d.body.appendChild(btn);
+    btn.addEventListener('click', function(){
+      var t = d.getElementById('glance'), how = reduced ? 'auto' : 'smooth';
+      if(t){ t.scrollIntoView({behavior:how}); } else { scrollTo({top:0, behavior:how}); }
+    });
+    var ticking = false;
+    function update(){
+      ticking = false;
+      var y = scrollY, max = h.scrollHeight - innerHeight;
+      h.classList.toggle('fx-scrolled', y > 40);
+      h.classList.toggle('fx-end', max > 0 && y >= max - 40);
+      btn.classList.toggle('show', y > innerHeight * .6);
+    }
+    addEventListener('scroll', function(){
+      if(!ticking){ ticking = true; requestAnimationFrame(update); }
+    }, {passive:true});
+    addEventListener('resize', update);
+    update();
+  })();
+</script>
+</body>
+</html>
