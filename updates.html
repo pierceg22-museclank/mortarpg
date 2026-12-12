@@ -28,7 +28,7 @@
   .chip{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px;white-space:nowrap}
   .chip.done{background:#17301b;color:var(--ok)} .chip.prog{background:#2e2410;color:var(--warn)}
   .note{border-left:3px solid var(--teal);padding:2px 0 2px 14px;color:var(--muted);margin-top:16px;max-width:70ch}
-  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.9rem;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
   .stage h2{font-size:clamp(38px,7vw,65px);line-height:1.05;letter-spacing:-.01em;margin:0 0 10px}
   .stage .hook{color:var(--text);font-size:1.35rem;font-weight:600;line-height:1.3;margin:0 0 18px;max-width:34ch}
   .stage details{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:0 18px;max-width:760px}
@@ -76,14 +76,11 @@
   }
 
   /* External link map, bottom of every page (Pierce, Dec 11 2026). */
-  .linkmap{flex-basis:100%;width:100%;margin-top:14px;font-size:.82rem;line-height:1.6}
-  .linkmap p{margin:.35rem 0}
-  .linkmap-label{display:inline-block;margin-right:.5rem;color:var(--muted);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-  .linkmap a{display:inline-block;margin:0 .35rem .35rem 0;padding:.12rem .55rem;border:1px solid var(--line);border-radius:999px;color:var(--teal);text-decoration:none}
+  .linkmap{flex-basis:100%;width:100%;margin-top:14px;font-size:.82rem;line-height:1.6;display:flex;flex-wrap:wrap;gap:.8rem 2rem}
+  .linkmap p{flex:1 1 170px;margin:0}
+  .linkmap-label{display:block;margin:0 0 .45rem;color:var(--muted);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .linkmap a{display:block;width:fit-content;margin:0 0 .35rem;padding:.12rem .55rem;border:1px solid var(--line);border-radius:999px;color:var(--teal);text-decoration:none}
   .linkmap a:hover{border-color:var(--teal)}
-  .linkmap p.sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
-  .linkmap p.sites .linkmap-label{grid-column:1/-1;margin:0 0 .1rem}
-  .linkmap p.sites a{margin:0;text-align:center}
 </style>
 </head>
 <body>
@@ -167,6 +164,7 @@
       <li><b>Status:</b> <span class="chip done">Done</span> live on all nine pages: the six Mortar sites, Mortar's updates page, and AutoEnpurrtainment's index, commands, and portfolio pages.</li>
       <li><b>Why:</b> the house is seven doors. A reader who lands on any one of them should be able to find the other six without a search engine.</li>
       <li><b>Site map stands up:</b> the "The sites" row in that footer now runs vertical on the Mortar pages: a three-column grid, same seven sites in the same order, stacked in rows instead of one long horizontal line. Pierce's call, December 11, 2026.</li>
+      <li><b>Footer in columns:</b> the whole footer link map now stands in three columns, one per group: The sites, Watch and join, and Revenue, each a vertical list under its group label, on every page of every site. A fourth group becomes a fourth column when one is added. Pierce's call, December 11, 2026.</li>
     </ul>
   </details>
 </section>
@@ -283,7 +281,7 @@
 <footer>
   <span><b>Mortar</b>: the house brand.</span>
 <nav class="linkmap" aria-label="External link map">
-    <p class="sites"><span class="linkmap-label">The sites</span><a href="https://mortarpg.com">Mortar</a><a href="https://tank.mortarpg.com">Tank</a><a href="https://pilot.mortarpg.com">Pilot</a><a href="https://coach.mortarpg.com">Coach</a><a href="https://publishing.mortarpg.com">Publishing</a><a href="https://stagehand.mortarpg.com">Stagehand</a><a href="https://autoenpurrtainment.com">AutoEnpurrtainment</a></p>
+    <p><span class="linkmap-label">The sites</span><a href="https://mortarpg.com">Mortar</a><a href="https://tank.mortarpg.com">Tank</a><a href="https://pilot.mortarpg.com">Pilot</a><a href="https://coach.mortarpg.com">Coach</a><a href="https://publishing.mortarpg.com">Publishing</a><a href="https://stagehand.mortarpg.com">Stagehand</a><a href="https://autoenpurrtainment.com">AutoEnpurrtainment</a></p>
     <p><span class="linkmap-label">Watch and join</span><a href="https://www.twitch.tv/autoenpurrtainment">Twitch: AutoEnpurrtainment</a><a href="https://www.twitch.tv/Pierce_G_">Twitch: Pierce_G_</a><a href="https://discord.gg/SRaFbuPWWF">Discord: theCatio</a></p>
     <p><span class="linkmap-label">Revenue</span><a href="https://autoenpurrtainment.com/revenue.html">Revenue: AutoEnpurrtainment</a><a href="https://mortarpg.com/revenue-pierce-g.html">Revenue: Pierce_G_</a></p>
   </nav>
