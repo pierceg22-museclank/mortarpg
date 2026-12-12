@@ -36,6 +36,31 @@
   .note{border-left:3px solid var(--teal);padding:2px 0 2px 14px;color:var(--muted);margin-top:16px;max-width:70ch}
   footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
+
+  /* Pierce vs Squire revenue duel bar: same wizard-duel pattern as the Mortar Expenses bar.
+     Pierce teal pushes from the left, Squire violet from the right, clash at Pierce's share,
+     bolt split at its midpoint with the colors crossed, yellow clash glow. */
+  .duel{margin-top:18px}
+  .duel-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-end}
+  .duel-side .who{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  .duel-side .amt{font-size:1.9rem;font-weight:800;line-height:1.15}
+  .duel-side.right{text-align:right}
+  .duel-side .who.pierce{color:#2dd4bf}
+  .duel-side .who.squire{color:#a78bfa}
+  .duel-barwrap{position:relative;margin-top:10px}
+  .duel-bar{display:flex;height:56px;border-radius:14px;overflow:hidden}
+  .duel-left{height:100%;background:linear-gradient(90deg,#0d9488 0%,#2dd4bf 50%,#0d9488 100%);background-size:200% 100%;animation:duelShimmer 5s linear infinite;transition:width .7s ease}
+  .duel-right{flex:1;height:100%;background:linear-gradient(90deg,#7c3aed 0%,#a78bfa 50%,#7c3aed 100%);background-size:200% 100%;animation:duelShimmer 5s linear infinite}
+  @keyframes duelShimmer{from{background-position:0% 0}to{background-position:200% 0}}
+  .duel-bolt{position:absolute;top:50%;width:34px;height:44px;transform:translate(-50%,-50%);filter:drop-shadow(0 0 7px #facc15);animation:duelPulse 1.6s ease-in-out infinite;pointer-events:none;z-index:2}
+  @keyframes duelPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1}50%{transform:translate(-50%,-50%) scale(1.18);opacity:.85}}
+  .duel-verdict{text-align:center;margin-top:12px}
+  .duel-total{text-align:center;font-size:.92rem}
+  @media (prefers-reduced-motion: reduce){.duel-left,.duel-right,.duel-bolt{animation:none}}
+  .duel-bar{border:1px solid var(--line);background:var(--panel)}
+  .duel-verdict{color:var(--muted)}
+  .duel-total{color:var(--muted)}
+
   /* Fade and scroll, same kit as the rest of the house. */
   html{scroll-behavior:smooth}
   section[id]{scroll-margin-top:21vh}
@@ -95,6 +120,28 @@
     <a class="tile" href="#sources"><b>By Source</b><span>Where the money comes from</span></a>
     <a class="tile" href="#months"><b>By Month</b><span>The running monthly rows</span></a>
     <a class="tile" href="#notes"><b>Notes</b><span>How this log works</span></a>
+    <a class="tile" href="#duel"><b>Pierce vs Squire</b><span>The revenue duel bar</span></a>
+  </div>
+</section>
+
+
+<section id="duel">
+  <h2><span class="small">The wizard duel</span>Pierce vs Squire</h2>
+  <p>One bar, two wizards. Pierce_G_ revenue pushes teal from the left; the Squire's AutoEnpurrtainment revenue pushes violet from the right; the bolt sits where the two totals meet. The bar compares the two tracker totals and nothing else: underneath it, the two ledgers stay separate and the money never mixes.</p>
+  <div class="duel">
+    <div class="duel-head">
+      <div class="duel-side"><div class="who pierce">Pierce_G_</div><div class="amt">$0.00</div></div>
+      <div class="duel-side right"><div class="who squire">The Squire &middot; AutoEnpurrtainment</div><div class="amt">$0.00</div></div>
+    </div>
+    <div class="duel-barwrap">
+      <div class="duel-bar" role="img" aria-label="Pierce_G_ $0.00, AutoEnpurrtainment $0.00. Pierce share 50 percent.">
+        <div class="duel-left" style="width:50%"></div>
+        <div class="duel-right"></div>
+      </div>
+      <svg class="duel-bolt" style="left:50%;clip-path:inset(0 50% 0 0)" viewBox="0 0 24 32" aria-hidden="true"><path d="M13.5 0 L3 17.5 h6.8 L7.5 32 L21 13.5 h-7 z" fill="#a78bfa"/></svg><svg class="duel-bolt" style="left:50%;clip-path:inset(0 0 0 50%)" viewBox="0 0 24 32" aria-hidden="true"><path d="M13.5 0 L3 17.5 h6.8 L7.5 32 L21 13.5 h-7 z" fill="#2dd4bf"/></svg>
+    </div>
+    <p class="duel-verdict">No ground claimed yet. Both trackers read $0.00, so the bar starts even at 50/50. The duel begins with the first reported payout.</p>
+    <p class="duel-total">Combined total $0.00 &middot; Pierce_G_ total from this tracker &middot; The Squire's side lives at <a href="https://autoenpurrtainment.com/revenue.html">autoenpurrtainment.com/revenue.html</a></p>
   </div>
 </section>
 
