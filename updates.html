@@ -82,6 +82,15 @@
   .linkmap a{display:block;width:fit-content;margin:0 0 .35rem;padding:.12rem .55rem;border:1px solid var(--line);border-radius:999px;color:var(--teal);text-decoration:none}
   .linkmap a:hover{border-color:var(--teal)}
 </style>
+  <!-- PWA (app-bridge kit): manifest, theme, icons -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mortar">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 </head>
 <body>
 <div class="wrap">
@@ -106,7 +115,23 @@
     <a class="tile" href="#references"><b>Reference Library</b><span>121 sources, one page</span></a>
     <a class="tile" href="#domain"><b>One Domain</b><span>Tank moved in, old door is the test bench</span></a>
     <a class="tile" href="#revenue"><b>Revenue Trackers</b><span>Two channels, two ledgers</span></a>
+    <a class="tile" href="#appbridge"><b>The App Bridge</b><span>Mortar, installable</span></a>
   </div>
+</section>
+
+<section id="appbridge" class="stage">
+  <h2><span class="small">December 11, 2026</span>The App Bridge</h2>
+  <p class="hook">Mortar becomes an app you can put on a home screen.</p>
+  <details>
+    <summary>The specs: what shipped, and what is left</summary>
+    <ul class="specs">
+      <li><b>What shipped:</b> the hub gained the app kit: a web app manifest, a service worker, and an offline page, wired into the index, updates, references, and revenue pages. Visited pages keep working offline; an uncached page shows a branded offline screen instead of a browser error.</li>
+      <li><b>How it behaves:</b> pages are fetched fresh first, so updates land immediately; the cache only answers when the network fails. Nothing about the sites changes for anyone who never installs the app.</li>
+      <li><b>Status:</b> <span class="chip prog">In progress</span> code pushed December 11, 2026. The last step is the app icons (the teal orb with Clank's spark) landing in the repo; once they are in, Mortar installs from the browser menu: Install app, or Add to Home Screen.</li>
+      <li><b>Stage 1 of three:</b> this is the hub only. The other Mortar sites get their own kits in Stage 2, each in its own accent, and store listings are a separate Stage 3 decision.</li>
+      <li><b>Cost:</b> $0. The bridge rides on the hosting and domains already in place.</li>
+    </ul>
+  </details>
 </section>
 
 <section id="revenue" class="stage">
@@ -327,5 +352,13 @@
     update();
   })();
 </script>
+  <!-- PWA (app-bridge kit): service worker registration -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
