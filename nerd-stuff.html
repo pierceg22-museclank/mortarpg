@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nerd Stuff: how the Mortar house actually runs</title>
+<meta name="description" content="The technical page for the Mortar house: the site stack, Tank and the pilots at home, the watcher pipeline, and a dated snapshot of the coding logs, tied into the public update log.">
+<style>
+  :root{--bg:#0a0a0a;--panel:#141414;--panel2:#1b1b1b;--line:#2b2b2b;--text:#f2f2f2;--muted:#a8a8a8;--teal:#2dd4bf;--ok:#7bc47f;--warn:#e0b34c;--radius:14px}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--teal)}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px 64px}
+  header{padding:52px 0 8px;text-align:center}
+  .kicker{color:var(--teal);letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:700;margin-top:14px}
+  h1{font-size:2.8rem;margin:.2em 0 .15em;line-height:1.1}
+  .lede{color:var(--muted);max-width:64ch;font-size:1.08rem;margin:0 auto}
+  .rule{height:4px;background:var(--teal);border-radius:2px;margin:26px 0 6px}
+  h2{font-size:1.5rem;margin:0 0 6px}
+  h2 .small{display:block;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:4px}
+  section{padding:38px 0 6px}
+  section p{color:var(--muted);max-width:70ch}
+  .glance{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:18px}
+  .tile{display:block;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:var(--radius);padding:16px 14px;text-decoration:none;color:var(--text)}
+  .tile:hover{border-color:var(--teal)}
+  .tile b{display:block;font-size:1rem;margin-bottom:2px}
+  .tile span{color:var(--muted);font-size:.85rem}
+  .chip{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px;white-space:nowrap}
+  .chip.done{background:#17301b;color:var(--ok)} .chip.prog{background:#2e2410;color:var(--warn)}
+  .note{border-left:3px solid var(--teal);padding:2px 0 2px 14px;color:var(--muted);margin-top:16px;max-width:70ch}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.9rem;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .stage h2{font-size:clamp(38px,7vw,65px);line-height:1.05;letter-spacing:-.01em;margin:0 0 10px}
+  .stage .hook{color:var(--text);font-size:1.35rem;font-weight:600;line-height:1.3;margin:0 0 18px;max-width:34ch}
+  .stage details{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:0 18px;max-width:760px}
+  .stage summary{cursor:pointer;padding:15px 0;font-weight:700;color:var(--teal)}
+  .stage summary:hover{text-decoration:underline}
+  .stage .specs{margin:0 0 6px;padding-left:20px;color:var(--muted)}
+  .stage .specs li{margin:7px 0}
+  .stage .specs b{color:var(--text)}
+  .stage details details{background:var(--panel2);margin:14px 0 18px}
+  .stage details details p{font-size:.95rem}
+  .stage details details p:last-child{margin-bottom:18px}
+  .log{margin-top:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden;max-width:760px}
+  .log .row{display:flex;gap:10px;align-items:baseline;padding:9px 16px;border-top:1px solid #222}
+  .log .row:first-child{border-top:none}
+  .log .t{flex:1}
+  .log .t small{display:block;color:var(--muted)}
+  .sha{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;color:var(--teal);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+
+  /* Fade and scroll, same kit as the rest of the house. */
+  html{scroll-behavior:smooth}
+  section[id]{scroll-margin-top:21vh}
+  body::before, body::after{content:""; position:fixed; left:0; right:0; height:20vh; z-index:50; pointer-events:none; opacity:0; transition:opacity .45s ease}
+  body::before{top:0; background:linear-gradient(to bottom, var(--bg) 0%, transparent 100%)}
+  body::after{bottom:0; background:linear-gradient(to top, var(--bg) 0%, transparent 100%)}
+  html.fx-scrolled body::before{opacity:1}
+  html.fx-on body::after{opacity:1}
+  html.fx-end body::after{opacity:0}
+  @keyframes fxFadeUp{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+  header > *{animation:fxFadeUp 1.1s ease-out both}
+  header > *:nth-child(2){animation-delay:.2s}
+  header > *:nth-child(3){animation-delay:.35s}
+  header > *:nth-child(4){animation-delay:.6s}
+  header > *:nth-child(5){animation-delay:.8s}
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1; transform:none}
+  .tile{transition:border-color .25s, transform .25s, box-shadow .25s}
+  .tile:hover{transform:translateY(-3px); box-shadow:0 12px 32px rgba(0,0,0,.45)}
+  #fxTop{position:fixed; right:1.1rem; bottom:1.2rem; z-index:60; padding:.6rem 1rem; border:1px solid var(--line); border-radius:999px; background:rgba(10,10,10,.88); color:var(--teal); font:600 .8rem/1 "Segoe UI", system-ui, sans-serif; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; opacity:0; transform:translateY(10px); pointer-events:none; transition:opacity .45s ease, transform .45s ease}
+  #fxTop.show{opacity:1; transform:none; pointer-events:auto}
+  #fxTop:hover{border-color:var(--teal)}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    header > *{animation:none}
+    .reveal{opacity:1; transform:none; transition:none}
+    .tile{transition:none} .tile:hover{transform:none}
+    body::before, body::after, #fxTop{transition:none}
+  }
+  @media print{
+    body::before, body::after, #fxTop{display:none}
+    .reveal{opacity:1 !important; transform:none !important}
+  }
+
+  /* External link map, bottom of every page (Pierce, Dec 11 2026). */
+  .linkmap{flex-basis:100%;width:100%;margin-top:14px;font-size:.82rem;line-height:1.6;display:flex;flex-wrap:wrap;gap:.8rem 2rem}
+  .linkmap p{flex:1 1 170px;margin:0}
+  .linkmap-label{display:block;margin:0 0 .45rem;color:var(--muted);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .linkmap a{display:block;width:fit-content;margin:0 0 .35rem;padding:.12rem .55rem;border:1px solid var(--line);border-radius:999px;color:var(--teal);text-decoration:none}
+  .linkmap a:hover{border-color:var(--teal)}
+</style>
+  <!-- PWA (app-bridge kit): manifest, theme, icons -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mortar">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Mortar · Under the Hood</div>
+  <h1>Nerd Stuff</h1>
+  <p class="lede">The technical page: how these sites are built, how Tank and the pilots run inside one house, and the coding logs that prove the work happened. The front pages make the case; this page shows the wiring.</p>
+  <div class="rule"></div>
+</header>
+
+<section id="glance">
+  <h2><span class="small">Start here</span>At a glance</h2>
+  <div class="glance">
+    <a class="tile" href="#stack"><b>The Stack</b><span>Static pages, no build step</span></a>
+    <a class="tile" href="#tank"><b>Tank at Home</b><span>One base, interim on a laptop</span></a>
+    <a class="tile" href="#pilots"><b>The Pilots</b><span>Small services, one per job</span></a>
+    <a class="tile" href="#watcher"><b>The Watcher</b><span>A trigger is not a conclusion</span></a>
+    <a class="tile" href="#codinglogs"><b>Coding Logs</b><span>Commit snapshot, dated</span></a>
+    <a class="tile" href="#twologs"><b>Two Logs</b><span>Updates in words, commits in code</span></a>
+    <a class="tile" href="#rules"><b>Rules of the Build</b><span>How a push earns its place</span></a>
+  </div>
+</section>
+
+<section id="stack" class="stage">
+  <h2><span class="small">The sites</span>The Stack</h2>
+  <p class="hook">Hand-written pages. No framework, no build step, nothing to patch at 2 AM.</p>
+  <details>
+    <summary>The specs: what these pages are made of</summary>
+    <ul class="specs">
+      <li><b>The pages:</b> static HTML, one stylesheet per page, and a small vanilla JavaScript kit for the fade and scroll effects. System fonts only, no webfonts, no trackers, no cookies set by the pages themselves.</li>
+      <li><b>Hosting:</b> GitHub Pages serves all seven sites from their own repositories. DNS lives at the registrar; production answers under mortarpg.com and its subdomains.</li>
+      <li><b>Staging:</b> changes prove themselves on a test surface under tankbymortar.com first, then publish to the matching mortarpg.com address. Tank's test twin is live; the others stand up when needed.</li>
+      <li><b>The look:</b> one shared design system (the brand tokens in the site files): near-black ground, one accent per site, staged panels that open in layers. AutoEnpurrtainment is the standing exception and keeps its own flashy style.</li>
+      <li><b>The app bridge:</b> the Mortar hub is also a progressive web app: a manifest, a network-first service worker, and a branded offline page. Pages load fresh first; the cache only answers when the network fails. Stage 1 of three, hub only so far.</li>
+      <li><b>Source you can read:</b> view source on any page in the house and you are reading the whole program. That is deliberate.</li>
+    </ul>
+    <details>
+      <summary>The deep reasoning: why static, on purpose</summary>
+      <p>The thesis says consolidate and remove redundancies. A build pipeline, a framework, and a dependency tree would each be another bot to feed: versions to bump, advisories to chase, a toolchain that can break a page nobody touched. Static files cannot have a supply chain incident. They load fast, they host anywhere, and the file that ships is the file a person can read.</p>
+      <p>The cost is real and accepted: shared pieces like the footer link map live in every page by hand, so a house-wide change is a house-wide edit, verified page by page. The coding logs below show exactly that cost being paid, one careful pass at a time.</p>
+    </details>
+  </details>
+</section>
+
+<section id="tank" class="stage">
+  <h2><span class="small">The base</span>Tank at Home</h2>
+  <p class="hook">One base in one house, keeping the record everything else reports to.</p>
+  <details>
+    <summary>The specs: what Tank runs on today</summary>
+    <ul class="specs">
+      <li><b>Interim hardware:</b> Tank currently runs on a gaming laptop inside the house, in a WSL2 Ubuntu environment with its services managed as system services. A dedicated desktop build is the planned production Tank and takes over when it lands; the laptop then goes back to being a pilot station.</li>
+      <li><b>The move:</b> Tank lived on a virtual machine host first. On December 10, 2026 the whole load (services, event log, day logs, the Discord bridge) moved to the laptop in one evening cut, and the old host powered down as a fallback, its disk kept intact.</li>
+      <li><b>Home Assistant:</b> the house automations run on Home Assistant Core in its own virtual machine, and Tank talks to it through its API. One correction worth logging in public: on this setup Home Assistant answers on port 80, and a December check that probed the wrong port briefly misread a healthy system as down. The probes were fixed; the lesson is in the log.</li>
+      <li><b>Eyes:</b> one room camera so far, a pan and tilt camera on the local network, plus a second camera on watch duty. The doorbell camera has no open stream Tank can use, so it stays a security device, not a Tank eye, until a supported bridge exists.</li>
+      <li><b>The record:</b> an event log and a decisions record, kept readable. What came in, what was already on file, what the system did, and what it missed.</li>
+      <li><b>The Shield, technical side:</b> approval gates on spending and publishing, master controls (flush, reset, power) that stay in the owner's hands, and a hard stop at every password. The system never holds the owner's passwords.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="pilots" class="stage">
+  <h2><span class="small">The crew</span>The Pilots</h2>
+  <p class="hook">Small single-purpose services, each doing one job for the house.</p>
+  <details>
+    <summary>The specs: the services on the base</summary>
+    <ul class="specs">
+      <li><b>Comms:</b> a relay the other pieces check in through.</li>
+      <li><b>Home Assistant watcher:</b> keeps an eye on the automation system and reports its state changes into the event log.</li>
+      <li><b>Camera watcher:</b> watches the room camera feed and runs the motion pipeline described below.</li>
+      <li><b>File service:</b> moves files between the house machines on request.</li>
+      <li><b>Events:</b> the house event stream the morning report and the watchers read from.</li>
+      <li><b>Keyserve:</b> serves the house's public keys and the mesh bootstrap, so a new pilot station can join without anyone typing a credential.</li>
+      <li><b>Discord bridge:</b> a separate service that carries messages between the house Discord and Tank, checking in on a short cycle. It holds limited permissions by its own written rules, not by trust.</li>
+      <li><b>Networking:</b> the laptop's virtual networking runs in mirrored mode, so the pilot services answer on the home network like native ones, behind the router like everything else. Nothing is port-forwarded to the open internet.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="watcher" class="stage">
+  <h2><span class="small">The pipeline</span>The Watcher</h2>
+  <p class="hook">Motion is a trigger, never a conclusion.</p>
+  <details>
+    <summary>The specs: how a camera event becomes a report</summary>
+    <ul class="specs">
+      <li><b>The spine:</b> an event triggers, the machines spin up, frames are caught, the static scene is compared against what changed, the change is identified, and only then does anything get reported.</li>
+      <li><b>Identification is conservative:</b> a cat is named only when the evidence clears the bar. White toes or a white paw means Kevin; a flea collar is not an identity tell and is never used as one. When the evidence is short, the report says a cat, not a name.</li>
+      <li><b>Noise rules:</b> the owner alone in the room is recorded silently. A cat earns one small position line. The same cat in the same spot inside ten minutes stays quiet. A person who is clearly not the owner pings every time.</li>
+      <li><b>Recognition sets:</b> each identification works from a small burst of frames, filed in a separate operational stream that never mixes with the family's phone photos.</li>
+      <li><b>What is next:</b> collar tags and presence nodes are the planned upgrade, because a better tracking robot means less video robot: the cameras are there like wildlife cameras, to capture the spectacle, not to surveil the house.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="codinglogs" class="stage">
+  <h2><span class="small">The receipts</span>Coding Logs</h2>
+  <p class="hook">Recent work, straight from the repositories' own commit history.</p>
+  <details>
+    <summary>The snapshot: December 11, 2026, in plain language</summary>
+    <p><b>How to read this:</b> every push to a Mortar site is a commit in that site's repository, written under a no-reply bot identity. This list is a static snapshot generated from those commit logs on December 11, 2026, translated into plain language, newest first. It is not a live feed; the next snapshot lands when this page is refreshed, and the short codes are the commits' own identifiers for anyone who wants to check.</p>
+    <div class="log">
+      <div class="row"><div class="t"><b>App icons landed</b><small>mortarpg · the four app icons joined the hub, completing the install kit</small></div><span class="sha">e658b8b</span></div>
+      <div class="row"><div class="t"><b>App bridge, Stage 1</b><small>mortarpg · manifest, service worker, and offline page wired into four pages</small></div><span class="sha">23ad312</span></div>
+      <div class="row"><div class="t"><b>Footer in columns, house-wide</b><small>all eight repos · the link map became three group columns on every page</small></div><span class="sha">7324318 + 7</span></div>
+      <div class="row"><div class="t"><b>Revenue duel bar</b><small>mortarpg, autoenpurrtainment · the Pierce vs Squire lightning bar on both trackers</small></div><span class="sha">25008b0, a4c07b3</span></div>
+      <div class="row"><div class="t"><b>Revenue trackers created</b><small>mortarpg, autoenpurrtainment · one ledger per channel, Revenue group in every footer</small></div><span class="sha">9183684, 2e56f55</span></div>
+      <div class="row"><div class="t"><b>Per-site accents restored</b><small>tankbymortar, pilotbymortar, coachbymortar, publishingbymortar, stagehandbymortar · one accent color per site on the shared dark signature</small></div><span class="sha">1bfa36e + 4</span></div>
+      <div class="row"><div class="t"><b>Tank moved in</b><small>tankbymortar · Tank's address swapped to tank.mortarpg.com</small></div><span class="sha">4377e8d</span></div>
+      <div class="row"><div class="t"><b>Staging twin stood up</b><small>tanktest · Tank's test surface at tank.tankbymortar.com</small></div><span class="sha">46683b4</span></div>
+      <div class="row"><div class="t"><b>Reference library published</b><small>mortarpg · 121 citations in full APA format on one formal page</small></div><span class="sha">32611ec</span></div>
+      <div class="row"><div class="t"><b>Brand restyle</b><small>five sub-sites · brand type scale, staged chapters, page graphics installed</small></div><span class="sha">9bec7ba + 4</span></div>
+      <div class="row"><div class="t"><b>Fresh history, every repo</b><small>all eight repos · recreated clean after the privacy audit, files hash-verified on the way back</small></div><span class="sha">fresh start</span></div>
+    </div>
+    <details>
+      <summary>The deep layer: how a push actually happens</summary>
+      <p>Pages are edited as local files first. A push sends a snapshot of the changed files to the repository under the no-reply identity, and the result is read back and compared hash by hash against the local copies before anyone calls it done. A local sync record keeps every confirmed commit, so the next push knows exactly what the last one changed.</p>
+      <p>Failures ride along in the same history, because the log is the log. One from this week: the push tool moves text only, so an early app icon went up as base64 text instead of image bytes. A probe commit proved it, a second commit removed the file, and the real icons landed by upload instead. Both commits are still in the mortarpg history for anyone counting.</p>
+      <p>And the standing rule that ties this section to the next one: no push is finished until the master update log has its entry, the same turn. The commits say what changed; the update log says why, in words a person can read.</p>
+    </details>
+  </details>
+</section>
+
+<section id="twologs" class="stage">
+  <h2><span class="small">The tie-in</span>Two Logs</h2>
+  <p class="hook">The update log tells the story. The coding logs keep the receipts.</p>
+  <details>
+    <summary>The specs: how the two logs reference each other</summary>
+    <ul class="specs">
+      <li><b>The update log:</b> <a href="https://mortarpg.com/updates.html">Updates</a> is the public receipt book for the whole house: what shipped, in plain language, failures included. A fuller master copy is kept with the site files, and the public page is its mirror.</li>
+      <li><b>The coding logs:</b> the section above, drawn from the repositories' commit history. Where an update entry says a thing shipped, the commits are the machine-side proof, down to the hour.</li>
+      <li><b>The cross-reference habit:</b> update entries name the change; this page names the commits behind the recent ones. When the two ever disagree, the commit history is the tiebreaker and the update log gets a correction entry, in public. That has already happened once, and the correction is on the record.</li>
+      <li><b>Cadence:</b> entries land whenever a stack of work pushes out: near-daily while building, weekly once things settle. This page refreshes on the same rhythm.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="rules" class="stage">
+  <h2><span class="small">The discipline</span>Rules of the Build</h2>
+  <p class="hook">Boring rules, kept on purpose, so the interesting parts can be trusted.</p>
+  <details>
+    <summary>The specs: the rules every change obeys</summary>
+    <ul class="specs">
+      <li><b>Static first:</b> if a page can be a file, it is a file. Complexity has to argue its way in.</li>
+      <li><b>Staging before production:</b> a change proves itself on the test surface, then publishes.</li>
+      <li><b>Verify the push:</b> read back and compare hashes. A claim of done without the read-back is not done.</li>
+      <li><b>Log it the same turn:</b> every push gets its update log entry in the same push cycle. No entry, no push.</li>
+      <li><b>Privacy before history:</b> the sites and their history were audited for personal details, and the repositories were rebuilt clean when the audit found some. Public pages carry no addresses, no household details, and no numbers that were not reported for publication.</li>
+      <li><b>No invented numbers:</b> the revenue trackers read $0.00 until a real payout is reported. Placeholders are labeled as placeholders, here and everywhere.</li>
+      <li><b>Honest tense:</b> planned is labeled planned, in progress is labeled in progress, and done is spent only when the check and the claim match.</li>
+    </ul>
+  </details>
+</section>
+
+<p class="note">Back to <a href="https://mortarpg.com">Mortar, the house brand</a>, or read the story in the <a href="https://mortarpg.com/updates.html">update log</a>.</p>
+
+<footer>
+  <span><b>Mortar</b>: the house brand.</span>
+<nav class="linkmap" aria-label="External link map">
+    <p><span class="linkmap-label">The sites</span><a href="https://mortarpg.com">Mortar</a><a href="https://tank.mortarpg.com">Tank</a><a href="https://pilot.mortarpg.com">Pilot</a><a href="https://coach.mortarpg.com">Coach</a><a href="https://publishing.mortarpg.com">Publishing</a><a href="https://stagehand.mortarpg.com">Stagehand</a><a href="https://autoenpurrtainment.com">AutoEnpurrtainment</a></p>
+    <p><span class="linkmap-label">Watch and join</span><a href="https://www.twitch.tv/autoenpurrtainment">Twitch: AutoEnpurrtainment</a><a href="https://www.twitch.tv/Pierce_G_">Twitch: Pierce_G_</a><a href="https://discord.gg/SRaFbuPWWF">Discord: theCatio</a></p>
+    <p><span class="linkmap-label">Revenue</span><a href="https://autoenpurrtainment.com/revenue.html">Revenue: AutoEnpurrtainment</a><a href="https://mortarpg.com/revenue-pierce-g.html">Revenue: Pierce_G_</a></p>
+  </nav>
+  </footer>
+</div>
+<script>
+  // Fade and scroll: chapters fade in as they arrive and back out as they
+  // leave, both directions. Reveal is added here, not in the markup, so the
+  // page is whole without script.
+  (function(){
+    var d = document, h = d.documentElement;
+    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    h.classList.add('fx-on');
+    if(!reduced && 'IntersectionObserver' in window){
+      var els = d.querySelectorAll('section, footer');
+      els.forEach(function(el){ el.classList.add('reveal'); });
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ e.target.classList.toggle('in', e.isIntersecting); });
+      }, {threshold:.08, rootMargin:'0px 0px -6% 0px'});
+      els.forEach(function(el){ io.observe(el); });
+    }
+    var btn = d.createElement('button');
+    btn.id = 'fxTop'; btn.type = 'button';
+    btn.textContent = '\u2191 At a Glance';
+    btn.setAttribute('aria-label', 'Back to the at a glance contents');
+    d.body.appendChild(btn);
+    btn.addEventListener('click', function(){
+      var t = d.getElementById('glance'), how = reduced ? 'auto' : 'smooth';
+      if(t){ t.scrollIntoView({behavior:how}); } else { scrollTo({top:0, behavior:how}); }
+    });
+    var ticking = false;
+    function update(){
+      ticking = false;
+      var y = scrollY, max = h.scrollHeight - innerHeight;
+      h.classList.toggle('fx-scrolled', y > 40);
+      h.classList.toggle('fx-end', max > 0 && y >= max - 40);
+      btn.classList.toggle('show', y > innerHeight * .6);
+    }
+    addEventListener('scroll', function(){
+      if(!ticking){ ticking = true; requestAnimationFrame(update); }
+    }, {passive:true});
+    addEventListener('resize', update);
+    update();
+  })();
+</script>
+  <!-- PWA (app-bridge kit): service worker registration -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
